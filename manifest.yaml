@@ -1,0 +1,7 @@
+id: us-federal-holidays
+name: U.S. Federal Holidays
+summary: The next U.S. federal holiday
+desc: Automatically displays the next U.S. federal holiday and its observed date.
+author: Dendrdd
+refresh_interval_seconds: 3600
+
