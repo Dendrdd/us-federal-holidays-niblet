@@ -2,6 +2,8 @@
 
 A compact 64×32 display that automatically shows the next U.S. federal holiday, its observed date, weekday, and days remaining. It includes all 11 federal holidays and an optional text color and timezone setting.
 
+The holiday name, blue date line, and day count are spaced across the display to keep the top lines clear.
+
 ## Federal holiday rules
 
 Fixed-date holidays are observed Friday when the statutory date falls on Saturday and Monday when it falls on Sunday. The app uses observed dates to decide what is next, including New Year's Day observed on December 31 of the preceding year. It calculates the third Monday in January and February, last Monday in May, first Monday in September, second Monday in October, and fourth Thursday in November.
