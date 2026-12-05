@@ -142,7 +142,7 @@ def main(config):
                     render.Text(content = str(days_left) + " DAYS", font = "6x13", color = text_color),
                 ],
                 expanded = True,
-                main_align = "center",
+                main_align = "space_around",
                 cross_align = "center",
             ),
         ),
