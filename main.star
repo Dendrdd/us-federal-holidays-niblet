@@ -27,23 +27,18 @@ def _day_name(year, month, day):
     value = time.time(year = year, month = month, day = day, hour = 12, location = "UTC")
     return value.format("Monday")
 
+WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
 def _nth_weekday(year, month, weekday, occurrence):
-    found = 0
-    for day in range(1, _days_in_month(year, month) + 1):
-        value = time.time(year = year, month = month, day = day, hour = 12, location = "UTC")
-        if value.format("Monday") == weekday:
-            found += 1
-            if found == occurrence:
-                return day
-    return 1
+    first = WEEKDAYS.index(_day_name(year, month, 1))
+    target = WEEKDAYS.index(weekday)
+    return 1 + (target - first) % 7 + 7 * (occurrence - 1)
 
 def _last_weekday(year, month, weekday):
-    result = 1
-    for day in range(1, _days_in_month(year, month) + 1):
-        value = time.time(year = year, month = month, day = day, hour = 12, location = "UTC")
-        if value.format("Monday") == weekday:
-            result = day
-    return result
+    last = _days_in_month(year, month)
+    last_index = WEEKDAYS.index(_day_name(year, month, last))
+    target = WEEKDAYS.index(weekday)
+    return last - (last_index - target) % 7
 
 def _holiday_dates(year):
     """Return the 11 statutory holidays, applying federal observation rules."""
@@ -84,9 +79,9 @@ def _next_holiday(now):
     today = _ordinal(now.year, now.month, now.day)
     candidates = []
 
-    # Include last year's calendar because New Year's Day can be observed on
-    # December 31 of the prior year; look ahead far enough for every date.
-    for year in range(now.year - 1, now.year + 3):
+    # This year and next cover every upcoming observed holiday, including
+    # next year's New Year's Day observed on December 31 this year.
+    for year in range(now.year, now.year + 2):
         for name, month, day, holiday_year in _holiday_dates(year):
             ordinal = _ordinal(holiday_year, month, day)
             if ordinal >= today:
